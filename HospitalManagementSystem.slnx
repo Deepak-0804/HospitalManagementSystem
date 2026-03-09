@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="AppointmentService/AppointmentService.csproj" />
+  <Project Path="BillingService/BillingService.csproj" />
+  <Project Path="DoctorService/DoctorService.csproj" />
+  <Project Path="PatientService/PatientService.csproj" />
+</Solution>

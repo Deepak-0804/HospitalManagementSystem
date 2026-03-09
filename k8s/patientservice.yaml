@@ -1,0 +1,40 @@
+﻿apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: patientservice
+  namespace: hospital
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: patientservice
+  template:
+    metadata:
+      labels:
+        app: patientservice
+    spec:
+      containers:
+      - name: patientservice
+        image: your-dockerhub-username/
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080
+        env:
+        - name: ASPNETCORE_URLS
+          value: http://+:8080
+        - name: ConnectionStrings__DefaultConnection
+          value: Server=sqlserver,1433;Database=HospitalPatientDb;User Id=sa;Password=Your_strong_Password123;TrustServerCertificate=True
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: patientservice
+  namespace: hospital
+spec:
+  selector:
+    app: patientservice
+  ports:
+  - port: 80
+    targetPort: 8080
+    nodePort: 30081
+  type: NodePort
